@@ -97,4 +97,4 @@ DDACrew (이하 “회사”, “당사” 또는 “우리”)는 AI 기반 모
 본 개인정보처리방침에 대한 문의사항이 있으시면 아래 연락처로 문의해 주십시오.
 
 * **Company**: DDACrew
-* **Email**: [sonchisang@gmail.com](mailto:sonchisang@gmail.com)
+* **Email**: [contact@dori21.com](mailto:contact@dori21.com)

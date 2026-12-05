@@ -83,4 +83,4 @@
 
 * **상호/팀명**: DDACrew
 * **서비스명**: dori21
-* **이메일**: [sonchisang@gmail.com](mailto:sonchisang@gmail.com)
+* **이메일**: [contact@dori21.com](mailto:contact@dori21.com)
