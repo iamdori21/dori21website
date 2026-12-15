@@ -1,5 +1,31 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import doriAppScreenshot from "../../assets/dori-app-screenshot.jpg";
+
+// The demo video ships as base64 text (public/dori-app-demo.txt) because the
+// repo is updated through a text-only push path; decode it to a Blob URL here.
+function useDemoVideoUrl() {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    let objectUrl: string | null = null;
+    let cancelled = false;
+    fetch("/dori-app-demo.txt")
+      .then((res) => res.text())
+      .then((b64) => {
+        if (cancelled) return;
+        const binary = atob(b64.trim());
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        objectUrl = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
+        setUrl(objectUrl);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, []);
+  return url;
+}
 
 interface SmartphoneMockupProps {
   className?: string;
@@ -14,6 +40,7 @@ export function SmartphoneMockup({
   showBottomFade = false,
   size = "md",
 }: SmartphoneMockupProps) {
+  const demoVideoUrl = useDemoVideoUrl();
   let fadeGradientClass = "from-background via-background/60 to-transparent";
   if (fadeColor === "muted") {
     fadeGradientClass = "from-muted/95 via-muted/40 to-transparent";
@@ -51,11 +78,16 @@ export function SmartphoneMockup({
             <div className="p-[1px] sm:p-[1.5px] bg-[#0c0c0e] rounded-[28px] sm:rounded-[34px] border border-white/10">
               {/* Screen Display Container */}
               <div className="relative w-full rounded-[27px] sm:rounded-[32px] overflow-hidden bg-[#24242A]">
-                <img
-                  src={doriAppScreenshot}
-                  alt="dori 21 앱 작업 실행 화면"
+                <video
+                  src={demoVideoUrl ?? undefined}
+                  poster={doriAppScreenshot}
+                  aria-label="dori 21 앱 작업 실행 화면"
                   className="w-full h-auto object-cover object-top select-none pointer-events-none block"
-                  loading="eager"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
                 />
 
                 {/* Delicate Diagonal Glass Sheen */}
