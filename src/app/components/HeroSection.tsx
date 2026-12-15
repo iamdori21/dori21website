@@ -1,7 +1,12 @@
 import { Button } from "./ui/button";
 import { Download, Hand, MessageCircle, ShieldCheck } from "lucide-react";
 import { SmartphoneMockup } from "./SmartphoneMockup";
-import { OneStoreQrButton } from "./OneStoreQrButton";
+import {
+  GALAXY_STORE_URL,
+  ONESTORE_APP_URL,
+  GalaxyStoreQrButton,
+  OneStoreQrButton,
+} from "./OneStoreQrButton";
 
 const points = [
   {
@@ -44,44 +49,58 @@ export function HeroSection() {
                     <strong className="block text-[15px] sm:text-base font-semibold text-neutral-900 mb-0.5">
                       {lead}
                     </strong>
-                    <span className="text-sm sm:text-[15px] text-neutral-500">{body}</span>
+                    <span className="text-sm sm:text-[15px] text-neutral-600">{body}</span>
                   </p>
                 </li>
               ))}
             </ul>
 
-            {/* Direct Download CTA + QR side-by-side with matching height */}
-            <div className="flex flex-row items-center gap-4 sm:gap-5 pt-1">
-              <Button
-                asChild
-                size="lg"
-                className="h-28 min-w-[240px] sm:min-w-[272px] !px-9 rounded-2xl bg-neutral-900 text-white hover:bg-neutral-800 transition-all cursor-pointer shadow-none"
-              >
-                <a href="https://m.onestore.co.kr/v2/ko-kr/app/0001008686?scYn=Y" target="_blank" rel="noopener noreferrer">
-                  <span className="flex items-center justify-center gap-4">
-                    <Download className="h-5 w-5 shrink-0" />
-                    <span className="text-left text-[16px] sm:text-[17px] font-semibold leading-[1.4] tracking-tight">
-                      원스토어에서
-                      <br />
-                      다운로드하기
+            {/* Direct Download CTAs + Desktop QR Codes (Galaxy Store + ONE store) */}
+            <div className="flex flex-col gap-3.5 pt-1">
+              {/* Row 1: Galaxy Store */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
+                <Button
+                  asChild
+                  size="lg"
+                  className="w-full sm:w-auto h-14 sm:h-[104px] sm:min-w-[272px] !px-8 sm:!px-9 rounded-2xl bg-neutral-900 text-white hover:bg-neutral-800 transition-colors cursor-pointer shadow-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                >
+                  <a href={GALAXY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                    <span className="flex items-center justify-center gap-3.5 sm:gap-4">
+                      <Download className="h-5 w-5 shrink-0" aria-hidden="true" />
+                      <span className="text-left text-[15px] sm:text-[16px] font-semibold leading-[1.4] tracking-tight">
+                        갤럭시 스토어에서
+                        <span className="sm:hidden"> </span>
+                        <br className="hidden sm:inline" />
+                        다운로드하기
+                      </span>
                     </span>
-                  </span>
-                </a>
-              </Button>
-              <OneStoreQrButton />
-              {/* TODO: 갤럭시 스토어 등록 후 주석 해제
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto font-medium gap-2 px-6 py-6 text-sm rounded-xl border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition-all cursor-pointer shadow-none"
-              >
-                <a href="#how-it-works">
-                  <Download className="h-4 w-4 text-neutral-400" />
-                  갤럭시 스토어에서 다운로드
-                </a>
-              </Button>
-              */}
+                  </a>
+                </Button>
+                <GalaxyStoreQrButton />
+              </div>
+
+              {/* Row 2: ONE store */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="w-full sm:w-auto h-14 sm:h-[104px] sm:min-w-[272px] !px-8 sm:!px-9 rounded-2xl border-stone-300/90 bg-white text-neutral-900 hover:bg-stone-50 hover:border-neutral-400 transition-colors cursor-pointer shadow-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                >
+                  <a href={ONESTORE_APP_URL} target="_blank" rel="noopener noreferrer">
+                    <span className="flex items-center justify-center gap-3.5 sm:gap-4">
+                      <Download className="h-5 w-5 shrink-0 text-neutral-700" aria-hidden="true" />
+                      <span className="text-left text-[15px] sm:text-[16px] font-semibold leading-[1.4] tracking-tight">
+                        원스토어에서
+                        <span className="sm:hidden"> </span>
+                        <br className="hidden sm:inline" />
+                        다운로드하기
+                      </span>
+                    </span>
+                  </a>
+                </Button>
+                <OneStoreQrButton />
+              </div>
             </div>
           </div>
 

@@ -37,12 +37,13 @@ function MarqueeRow({
         {doubled.map((item, idx) => (
           <div
             key={idx}
+            aria-hidden={idx >= items.length || undefined}
             className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-white border border-stone-200/80 shadow-[0_2px_8px_rgba(0,0,0,0.02)] whitespace-nowrap transition-colors hover:border-neutral-400"
           >
-            <span className="text-[11px] font-semibold text-neutral-400">
+            <span className="text-[11px] font-semibold text-neutral-600">
               {item.tag}
             </span>
-            <span className="h-3 w-[1px] bg-stone-200" aria-hidden />
+            <span className="h-3 w-[1px] bg-stone-200" aria-hidden="true" />
             <span className="text-sm sm:text-[15px] font-medium text-neutral-800 tracking-tight">
               “{item.text}”
             </span>
@@ -58,7 +59,7 @@ export function FeaturesSection() {
     <section id="features" className="py-24 lg:py-32 bg-[#FAFAF8] border-t border-stone-200/70 overflow-hidden">
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="text-center mb-12 sm:mb-14">
-          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-400 mb-3">
+          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-600 mb-3">
             Connected Ecosystem
           </p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-neutral-900 break-keep">

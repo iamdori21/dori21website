@@ -38,20 +38,26 @@ const targetAudiences = [
 
 export function HowItWorksSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion || isPaused) return;
+
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % targetAudiences.length);
     }, 3200);
     return () => clearInterval(timer);
-  }, []);
+  }, [isPaused]);
 
   return (
     <section id="how-it-works" className="py-24 lg:py-32 bg-[#F4F3EF] border-t border-stone-200/70">
       <div className="container mx-auto px-4 max-w-5xl">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
-          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-400 mb-3">
+          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-600 mb-3">
             How it works
           </p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-neutral-900 break-keep">
@@ -66,7 +72,7 @@ export function HowItWorksSection() {
               key={idx}
               className="border-t border-stone-300/80 pt-6 flex flex-col"
             >
-              <span className="text-xs font-bold tracking-widest text-neutral-400 mb-4">
+              <span className="text-xs font-bold tracking-widest text-neutral-600 mb-4">
                 STEP {item.step}
               </span>
 
@@ -74,7 +80,7 @@ export function HowItWorksSection() {
                 {item.title}
               </h3>
 
-              <p className="text-sm text-neutral-500 leading-[1.75] break-keep">
+              <p className="text-sm text-neutral-600 leading-[1.75] break-keep">
                 {item.description}
               </p>
             </div>
@@ -82,13 +88,23 @@ export function HowItWorksSection() {
         </div>
 
         {/* Who is it for? - Borderless Rolling Text Ticker / Carousel */}
-        <div className="max-w-2xl mx-auto text-center pt-4">
-          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-400 mb-3">
+        <div
+          className="max-w-2xl mx-auto text-center pt-4"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={() => setIsPaused(false)}
+        >
+          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-600 mb-3">
             이런 분들께 도움이 됩니다
           </p>
 
           {/* Rolling Text Viewport */}
-          <div className="relative h-36 sm:h-32 overflow-hidden flex items-center justify-center">
+          <div
+            className="relative h-36 sm:h-32 overflow-hidden flex items-center justify-center"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             {targetAudiences.map((target, idx) => {
               const offset = idx - activeIndex;
               const isActive = idx === activeIndex;
@@ -106,12 +122,12 @@ export function HowItWorksSection() {
                 <div
                   key={target.title}
                   aria-hidden={!isActive}
-                  className={`absolute inset-x-0 flex flex-col items-center justify-center px-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${transformClass}`}
+                  className={`absolute inset-x-0 flex flex-col items-center justify-center px-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${transformClass}`}
                 >
                   <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-3 break-keep tracking-tight">
                     “{target.title}”
                   </h3>
-                  <p className="text-sm sm:text-base text-neutral-500 leading-relaxed break-keep max-w-lg">
+                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed break-keep max-w-lg">
                     {target.desc}
                   </p>
                 </div>
@@ -119,20 +135,26 @@ export function HowItWorksSection() {
             })}
           </div>
 
-          {/* Minimal Progress Dots */}
-          <div className="flex items-center justify-center gap-2 mt-4">
+          {/* Minimal Progress Dots with Accessible Touch Targets */}
+          <div className="flex items-center justify-center gap-1 mt-2" role="tablist" aria-label="추천 대상 선택">
             {targetAudiences.map((target, idx) => (
               <button
                 key={target.title}
                 type="button"
+                role="tab"
+                aria-selected={idx === activeIndex}
                 onClick={() => setActiveIndex(idx)}
-                aria-label={target.title}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === activeIndex
-                    ? "w-6 bg-neutral-900"
-                    : "w-1.5 bg-neutral-300 hover:bg-neutral-400"
-                }`}
-              />
+                aria-label={`${target.title} 보기`}
+                className="group p-2.5 flex items-center justify-center cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    idx === activeIndex
+                      ? "w-6 bg-neutral-900"
+                      : "w-2 bg-neutral-400 group-hover:bg-neutral-600"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

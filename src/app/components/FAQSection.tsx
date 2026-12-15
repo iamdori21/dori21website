@@ -6,7 +6,12 @@ import {
 } from "./ui/accordion";
 import { Button } from "./ui/button";
 import { Download, ShieldCheck } from "lucide-react";
-import { OneStoreQrButton } from "./OneStoreQrButton";
+import {
+  GALAXY_STORE_URL,
+  ONESTORE_APP_URL,
+  GalaxyStoreQrButton,
+  OneStoreQrButton,
+} from "./OneStoreQrButton";
 
 const faqs = [
   {
@@ -27,7 +32,7 @@ const faqs = [
   },
   {
     q: "어디에서 다운로드받을 수 있고, 이용 요금은 얼마인가요?",
-    a: "원스토어(ONE store)와 삼성 갤럭시 스토어(Galaxy Store)에서 'dori 21' 또는 '도리 21'을 검색하여 무료로 다운로드하실 수 있습니다. 누구나 디지털 혜택을 누릴 수 있도록 기본 기능을 무료로 제공하고 있습니다.",
+    a: "삼성 갤럭시 스토어(Galaxy Store)와 원스토어(ONE store)에서 'dori 21' 또는 '도리 21'을 검색하여 무료로 다운로드하실 수 있습니다. 누구나 디지털 혜택을 누릴 수 있도록 기본 기능을 무료로 제공하고 있습니다.",
   },
 ];
 
@@ -37,7 +42,7 @@ export function FAQSection() {
       <div className="container mx-auto px-4 max-w-3xl">
         {/* Section Header */}
         <div className="text-center mb-14">
-          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-400 mb-3">
+          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-600 mb-3">
             FAQ & Security
           </p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-neutral-900 break-keep">
@@ -50,10 +55,10 @@ export function FAQSection() {
           <Accordion type="single" collapsible className="w-full">
             {faqs.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`} className="border-neutral-200/70 py-1">
-                <AccordionTrigger className="text-left font-bold text-base text-neutral-900 hover:no-underline hover:text-neutral-600 transition-colors py-4">
+                <AccordionTrigger className="text-left font-bold text-base text-neutral-900 hover:no-underline hover:text-neutral-600 transition-colors py-4 cursor-pointer">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-neutral-500 text-sm sm:text-[15px] leading-[1.75] break-keep whitespace-pre-line pt-1 pb-5">
+                <AccordionContent className="text-neutral-600 text-sm sm:text-[15px] leading-[1.75] break-keep whitespace-pre-line pt-1 pb-5">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>
@@ -63,42 +68,59 @@ export function FAQSection() {
 
         {/* Integrated Privacy Reassurance & Closing Download CTA */}
         <div id="privacy" className="text-center pt-4 border-t border-stone-200/70">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-neutral-500 mt-10 mb-3">
-            <ShieldCheck className="w-4 h-4 text-neutral-800" />
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-neutral-600 mt-10 mb-3">
+            <ShieldCheck className="w-4 h-4 text-neutral-800" aria-hidden="true" />
             <span>온디바이스 보안 설계 · 개인정보 무수집 원칙</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 mb-8 break-keep">
             개인정보 걱정 없이 지금 바로 시작해 보세요
           </h3>
 
-          <div className="flex flex-row items-center justify-center gap-4 sm:gap-5">
-            <Button
-              asChild
-              size="lg"
-              className="h-28 min-w-[240px] sm:min-w-[272px] !px-9 rounded-2xl bg-neutral-900 text-white hover:bg-neutral-800 shadow-none cursor-pointer"
-            >
-              <a href="https://m.onestore.co.kr/v2/ko-kr/app/0001008686?scYn=Y" target="_blank" rel="noopener noreferrer">
-                <span className="flex items-center justify-center gap-4">
-                  <Download className="h-5 w-5 shrink-0" />
-                  <span className="text-left text-[16px] sm:text-[17px] font-semibold leading-[1.4] tracking-tight">
-                    원스토어에서
-                    <br />
-                    다운로드하기
+          <div className="flex flex-col md:flex-row items-stretch md:items-center justify-center gap-3.5 md:gap-5">
+            {/* Galaxy Store Pair */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+              <Button
+                asChild
+                size="lg"
+                className="w-full sm:w-auto h-14 sm:h-[104px] sm:min-w-[232px] !px-7 rounded-2xl bg-neutral-900 text-white hover:bg-neutral-800 shadow-none cursor-pointer transition-colors focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+              >
+                <a href={GALAXY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                  <span className="flex items-center justify-center gap-3.5">
+                    <Download className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    <span className="text-left text-[15px] sm:text-[16px] font-semibold leading-[1.4] tracking-tight">
+                      갤럭시 스토어에서
+                      <span className="sm:hidden"> </span>
+                      <br className="hidden sm:inline" />
+                      다운로드하기
+                    </span>
                   </span>
-                </span>
-              </a>
-            </Button>
-            <OneStoreQrButton />
-            {/* TODO: 갤럭시 스토어 등록 후 주석 해제
-            <Button
-              variant="outline"
-              size="lg"
-              className="w-full sm:w-auto font-medium gap-2 px-6 py-6 text-sm rounded-xl border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 shadow-none"
-            >
-              <Download className="h-4 w-4 text-neutral-400" />
-              갤럭시 스토어에서 다운로드
-            </Button>
-            */}
+                </a>
+              </Button>
+              <GalaxyStoreQrButton />
+            </div>
+
+            {/* ONE store Pair */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="w-full sm:w-auto h-14 sm:h-[104px] sm:min-w-[232px] !px-7 rounded-2xl border-stone-300/90 bg-white text-neutral-900 hover:bg-stone-50 hover:border-neutral-400 shadow-none cursor-pointer transition-colors focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+              >
+                <a href={ONESTORE_APP_URL} target="_blank" rel="noopener noreferrer">
+                  <span className="flex items-center justify-center gap-3.5">
+                    <Download className="h-5 w-5 shrink-0 text-neutral-700" aria-hidden="true" />
+                    <span className="text-left text-[15px] sm:text-[16px] font-semibold leading-[1.4] tracking-tight">
+                      원스토어에서
+                      <span className="sm:hidden"> </span>
+                      <br className="hidden sm:inline" />
+                      다운로드하기
+                    </span>
+                  </span>
+                </a>
+              </Button>
+              <OneStoreQrButton />
+            </div>
           </div>
         </div>
       </div>

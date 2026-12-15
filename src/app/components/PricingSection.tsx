@@ -19,10 +19,10 @@ import {
 import { Textarea } from "./ui/textarea";
 import { toast } from "sonner";
 import { Check, CheckCircle2, Loader2, Send } from "lucide-react";
+import { GALAXY_STORE_URL, ONESTORE_APP_URL } from "./OneStoreQrButton";
 
 const DISCORD_WEBHOOK_URL =
   "https://discord.com/api/webhooks/1568549996209381459/A8oRFfgx9OWgCgP54Cq3n_HWjK_lVQUmzPZblgNfPD125m4LveqCqVo_VqO0p278e9EI";
-const DOWNLOAD_URL = "https://m.onestore.co.kr/v2/ko-kr/app/0001008686?scYn=Y";
 
 const plans = [
   {
@@ -193,7 +193,7 @@ export function PricingSection() {
     <section id="pricing" className="py-24 lg:py-32 bg-[#F4F3EF] border-t border-stone-200/70">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center mb-14">
-          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-400 mb-3">
+          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-600 mb-3">
             Pricing
           </p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-neutral-900 break-keep">
@@ -211,7 +211,7 @@ export function PricingSection() {
             >
               <div>
                 <div className="mb-7">
-                  <span className="inline-block text-xs font-semibold text-neutral-400 mb-2">
+                  <span className="inline-block text-xs font-semibold text-neutral-600 mb-2">
                     {plan.badge}
                   </span>
                   <div className="flex items-baseline justify-between gap-2 mb-2.5">
@@ -219,7 +219,7 @@ export function PricingSection() {
                       {plan.price}
                     </h3>
                   </div>
-                  <p className="text-sm text-neutral-500 break-keep leading-relaxed">
+                  <p className="text-sm text-neutral-600 break-keep leading-relaxed">
                     {plan.description}
                   </p>
                 </div>
@@ -227,8 +227,8 @@ export function PricingSection() {
                 <ul className="space-y-3 mb-8 border-t border-neutral-100 pt-6">
                   {plan.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-start">
-                      <Check className="h-4 w-4 text-neutral-900 mr-2.5 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm text-neutral-600 break-keep">{feature}</span>
+                      <Check className="h-4 w-4 text-neutral-900 mr-2.5 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                      <span className="text-sm text-neutral-700 break-keep">{feature}</span>
                     </li>
                   ))}
                 </ul>
@@ -244,18 +244,26 @@ export function PricingSection() {
                   {plan.cta}
                 </Button>
               ) : (
-                <Button
-                  asChild
-                  className={`w-full rounded-xl py-5 text-sm font-medium shadow-none cursor-pointer ${plan.popular
-                    ? "bg-neutral-900 text-white hover:bg-neutral-800"
-                    : "border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900"
-                    }`}
-                  variant={plan.popular ? "default" : "outline"}
-                >
-                  <a href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
-                    {plan.cta}
-                  </a>
-                </Button>
+                <div className="flex flex-col gap-2">
+                  <Button
+                    asChild
+                    className="w-full rounded-xl py-5 text-sm font-medium shadow-none cursor-pointer bg-neutral-900 text-white hover:bg-neutral-800"
+                    variant="default"
+                  >
+                    <a href={GALAXY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                      갤럭시 스토어에서 무료 다운로드
+                    </a>
+                  </Button>
+                  <Button
+                    asChild
+                    className="w-full rounded-xl py-5 text-sm font-medium shadow-none cursor-pointer border-stone-300/90 bg-white text-neutral-800 hover:bg-stone-50 hover:text-neutral-900"
+                    variant="outline"
+                  >
+                    <a href={ONESTORE_APP_URL} target="_blank" rel="noopener noreferrer">
+                      원스토어에서 무료 다운로드
+                    </a>
+                  </Button>
+                </div>
               )}
             </div>
           ))}
@@ -275,21 +283,21 @@ export function PricingSection() {
             <DialogTitle className="text-lg sm:text-xl font-bold text-neutral-900 tracking-tight">
               엔터프라이즈 도입 문의
             </DialogTitle>
-            <DialogDescription className="text-xs sm:text-sm text-neutral-500">
+            <DialogDescription className="text-xs sm:text-sm text-neutral-600">
               남겨주신 연락처로 담당자가 빠르게 회신드립니다.
             </DialogDescription>
           </DialogHeader>
 
           {status === "success" ? (
-            <div className="py-6 text-center space-y-4">
+            <div className="py-6 text-center space-y-4" role="status" aria-live="polite">
               <div className="w-12 h-12 rounded-full bg-neutral-100 text-neutral-900 flex items-center justify-center mx-auto">
-                <CheckCircle2 className="w-6 h-6" />
+                <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
               </div>
               <div className="space-y-1.5">
                 <h4 className="text-lg font-bold text-neutral-900">
                   문의가 정상적으로 접수되었습니다
                 </h4>
-                <p className="text-sm text-neutral-500 break-keep">
+                <p className="text-sm text-neutral-600 break-keep">
                   확인 후 남겨주신 연락처로 빠르게 안내드리겠습니다.
                 </p>
               </div>
@@ -306,70 +314,74 @@ export function PricingSection() {
           ) : (
             <form onSubmit={handleSubmitInquiry} className="space-y-4">
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-neutral-500">
+                <Label htmlFor="inquiry-organization" className="text-xs font-semibold text-neutral-700">
                   기관 / 기업명 및 담당자 성함
                 </Label>
                 <Input
+                  id="inquiry-organization"
                   type="text"
                   required
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
                   placeholder="예: OO시각장애인복지관 홍길동"
-                  className="h-10 rounded-xl border-neutral-200 bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:ring-neutral-900/20 focus-visible:border-neutral-900"
+                  className="h-10 rounded-xl border-neutral-200 bg-white text-sm text-neutral-900 placeholder:text-neutral-500 focus-visible:ring-neutral-900/20 focus-visible:border-neutral-900"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-neutral-500">
+                <Label htmlFor="inquiry-phone" className="text-xs font-semibold text-neutral-700">
                   회신받을 전화번호{" "}
-                  <span className="font-normal text-neutral-400">
+                  <span className="font-normal text-neutral-500">
                     (숫자만 입력해도 자동 완성)
                   </span>
                 </Label>
                 <Input
+                  id="inquiry-phone"
                   type="tel"
                   inputMode="numeric"
                   required
                   value={phone}
                   onChange={(e) => setPhone(formatPhoneNumber(e.target.value))}
                   placeholder="010-1234-5678"
-                  className="h-10 rounded-xl border-neutral-200 bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:ring-neutral-900/20 focus-visible:border-neutral-900"
+                  className="h-10 rounded-xl border-neutral-200 bg-white text-sm text-neutral-900 placeholder:text-neutral-500 focus-visible:ring-neutral-900/20 focus-visible:border-neutral-900"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-neutral-500">
+                <Label htmlFor="inquiry-email-id" className="text-xs font-semibold text-neutral-700">
                   회신받을 이메일
                 </Label>
                 <div className="flex items-center gap-1.5">
                   <Input
+                    id="inquiry-email-id"
                     type="text"
                     required
                     value={emailId}
                     onChange={(e) => setEmailId(e.target.value.replace(/\s/g, ""))}
                     placeholder="이메일 아이디"
-                    className="h-10 min-w-0 flex-1 rounded-xl border-neutral-200 bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:ring-neutral-900/20 focus-visible:border-neutral-900"
+                    className="h-10 min-w-0 flex-1 rounded-xl border-neutral-200 bg-white text-sm text-neutral-900 placeholder:text-neutral-500 focus-visible:ring-neutral-900/20 focus-visible:border-neutral-900"
                   />
-                  <span className="text-neutral-400 font-medium text-sm select-none">
+                  <span className="text-neutral-500 font-medium text-sm select-none" aria-hidden="true">
                     @
                   </span>
                   {emailDomainSelect === "직접 입력" ? (
                     <Input
                       type="text"
                       required
+                      aria-label="이메일 도메인 직접 입력"
                       value={customDomain}
                       onChange={(e) =>
                         setCustomDomain(e.target.value.replace(/\s/g, ""))
                       }
                       placeholder="org.kr"
-                      className="h-10 w-28 sm:w-32 rounded-xl border-neutral-200 bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:ring-neutral-900/20 focus-visible:border-neutral-900"
+                      className="h-10 w-28 sm:w-32 rounded-xl border-neutral-200 bg-white text-sm text-neutral-900 placeholder:text-neutral-500 focus-visible:ring-neutral-900/20 focus-visible:border-neutral-900"
                     />
                   ) : null}
                   <Select
                     value={emailDomainSelect}
                     onValueChange={setEmailDomainSelect}
                   >
-                    <SelectTrigger className="h-10 w-[130px] rounded-xl border-neutral-200 bg-white text-sm text-neutral-800 cursor-pointer">
+                    <SelectTrigger aria-label="이메일 도메인 선택" className="h-10 w-[130px] rounded-xl border-neutral-200 bg-white text-sm text-neutral-800 cursor-pointer">
                       <SelectValue placeholder="도메인 선택" />
                     </SelectTrigger>
                     <SelectContent className="rounded-xl bg-white border-stone-200">
@@ -388,21 +400,24 @@ export function PricingSection() {
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-neutral-500">
+                <Label htmlFor="inquiry-message" className="text-xs font-semibold text-neutral-700">
                   문의 내용
                 </Label>
                 <Textarea
+                  id="inquiry-message"
                   rows={4}
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="예상 이용 인원, 도입 희망 시기, 궁금하신 점 등을 자유롭게 적어주세요."
-                  className="rounded-xl border-neutral-200 bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:ring-neutral-900/20 focus-visible:border-neutral-900 resize-none"
+                  className="rounded-xl border-neutral-200 bg-white text-sm text-neutral-900 placeholder:text-neutral-500 focus-visible:ring-neutral-900/20 focus-visible:border-neutral-900 resize-none"
                 />
               </div>
 
               {errorMessage && (
-                <p className="text-xs text-red-600 font-medium">{errorMessage}</p>
+                <p role="alert" aria-live="polite" className="text-xs text-red-600 font-medium">
+                  {errorMessage}
+                </p>
               )}
 
               <div className="pt-2">
@@ -413,12 +428,12 @@ export function PricingSection() {
                 >
                   {status === "sending" ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                       접수 중...
                     </>
                   ) : (
                     <>
-                      <Send className="w-4 h-4" />
+                      <Send className="w-4 h-4" aria-hidden="true" />
                       문의 접수하기
                     </>
                   )}

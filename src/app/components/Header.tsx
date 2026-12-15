@@ -10,6 +10,7 @@ import {
   SheetTrigger,
 } from "./ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
+import { GALAXY_STORE_URL, ONESTORE_APP_URL } from "./OneStoreQrButton";
 
 const navItems = [
   { label: "작동 원리", href: "#how-it-works" },
@@ -52,16 +53,20 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-stone-200/70 bg-[#FAFAF8]/95 backdrop-blur supports-[backdrop-filter]:bg-[#FAFAF8]/75">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 max-w-6xl">
-        <a href="#" className="flex items-center transition-opacity hover:opacity-90">
+        <a
+          href="#"
+          aria-label="dori 21 홈으로 이동"
+          className="flex items-center rounded-md transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+        >
           <DoriLogo size="md" showIcon={false} />
         </a>
 
-        <nav className="hidden md:flex items-center space-x-7">
+        <nav aria-label="주요 메뉴" className="hidden md:flex items-center space-x-7">
           {navItems.map((nav) => (
             <a
               key={nav.href}
               href={nav.href}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="rounded-md px-1 py-0.5 text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
             >
               {nav.label}
             </a>
@@ -77,7 +82,7 @@ export function Header() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={item.name}
-                  className="w-9 h-9 flex items-center justify-center rounded-full text-neutral-500 hover:text-neutral-900 hover:bg-neutral-200/60 transition-all duration-150"
+                  className="w-9 h-9 flex items-center justify-center rounded-full text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
                 >
                   {item.icon}
                 </a>
@@ -93,9 +98,9 @@ export function Header() {
                 <button
                   type="button"
                   aria-label="메뉴 열기"
-                  className="w-9 h-9 flex items-center justify-center rounded-full text-neutral-700 hover:bg-neutral-200/60 transition-colors cursor-pointer"
+                  className="w-10 h-10 flex items-center justify-center rounded-full text-neutral-700 hover:bg-neutral-200/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
                 >
-                  <Menu className="w-5 h-5" />
+                  <Menu className="w-5 h-5" aria-hidden="true" />
                 </button>
               </SheetTrigger>
               <SheetContent side="right" className="bg-[#FAFAF8] border-stone-200/80 p-6">
@@ -104,25 +109,35 @@ export function Header() {
                     <DoriLogo size="sm" showIcon={false} />
                   </SheetTitle>
                 </SheetHeader>
-                <nav className="flex flex-col space-y-4 pt-4">
+                <nav aria-label="모바일 메뉴" className="flex flex-col space-y-4 pt-4">
                   {navItems.map((nav) => (
                     <SheetClose asChild key={nav.href}>
                       <a
                         href={nav.href}
-                        className="text-base font-semibold text-neutral-800 hover:text-neutral-500 transition-colors py-1"
+                        className="rounded-md text-base font-semibold text-neutral-800 hover:text-neutral-600 transition-colors py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
                       >
                         {nav.label}
                       </a>
                     </SheetClose>
                   ))}
                 </nav>
-                <div className="mt-auto pt-6 border-t border-stone-200/70">
+                <div className="mt-auto pt-6 border-t border-stone-200/70 space-y-2.5">
                   <Button
                     asChild
                     className="w-full rounded-xl py-5 text-sm font-medium bg-neutral-900 text-white hover:bg-neutral-800 gap-2 shadow-none"
                   >
-                    <a href="https://m.onestore.co.kr/v2/ko-kr/app/0001008686?scYn=Y" target="_blank" rel="noopener noreferrer">
-                      <Download className="w-4 h-4" />
+                    <a href={GALAXY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                      <Download className="w-4 h-4" aria-hidden="true" />
+                      갤럭시 스토어에서 다운로드
+                    </a>
+                  </Button>
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="w-full rounded-xl py-5 text-sm font-medium border-stone-300/90 bg-white text-neutral-900 hover:bg-stone-50 gap-2 shadow-none"
+                  >
+                    <a href={ONESTORE_APP_URL} target="_blank" rel="noopener noreferrer">
+                      <Download className="w-4 h-4 text-neutral-700" aria-hidden="true" />
                       원스토어에서 다운로드
                     </a>
                   </Button>

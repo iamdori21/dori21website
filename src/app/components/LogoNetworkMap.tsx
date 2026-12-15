@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { Play, ShoppingBag } from "lucide-react";
 import { Dori3DLogo } from "./Dori3DLogo";
 
 type Brand = {
@@ -7,7 +8,7 @@ type Brand = {
   color: string;
   /** solid color used for the connection line */
   accent: string;
-  symbol: string;
+  symbol: ReactNode;
   pos: { left: string; top: string };
   delay: string;
 };
@@ -16,11 +17,11 @@ const BRANDS: Brand[] = [
   { name: "KakaoTalk", bg: "#FEE500", color: "#191919", accent: "#d4d4d8", symbol: "K", pos: { left: "10%", top: "16%" }, delay: "0s" },
   { name: "Naver", bg: "#03C75A", color: "#fff", accent: "#d4d4d8", symbol: "N", pos: { left: "82%", top: "14%" }, delay: "0.6s" },
   { name: "Toss", bg: "#0064FF", color: "#fff", accent: "#d4d4d8", symbol: "T", pos: { left: "14%", top: "72%" }, delay: "1.2s" },
-  { name: "YouTube", bg: "#FF0000", color: "#fff", accent: "#d4d4d8", symbol: "▶", pos: { left: "80%", top: "72%" }, delay: "1.8s" },
+  { name: "YouTube", bg: "#FF0000", color: "#fff", accent: "#d4d4d8", symbol: <Play className="w-4 h-4 fill-current" aria-hidden="true" />, pos: { left: "80%", top: "72%" }, delay: "1.8s" },
   { name: "Gov24", bg: "#003087", color: "#fff", accent: "#d4d4d8", symbol: "정", pos: { left: "48%", top: "6%" }, delay: "2.4s" },
   { name: "Kakao T", bg: "#191919", color: "#FFCD00", accent: "#d4d4d8", symbol: "T", pos: { left: "86%", top: "43%" }, delay: "3.0s" },
   { name: "Karrot", bg: "#FF6F0F", color: "#fff", accent: "#d4d4d8", symbol: "당", pos: { left: "48%", top: "84%" }, delay: "3.6s" },
-  { name: "Shopping", bg: "#262626", color: "#fff", accent: "#d4d4d8", symbol: "🛍", pos: { left: "8%", top: "44%" }, delay: "4.2s" },
+  { name: "Shopping", bg: "#262626", color: "#fff", accent: "#d4d4d8", symbol: <ShoppingBag className="w-4 h-4" aria-hidden="true" />, pos: { left: "8%", top: "44%" }, delay: "4.2s" },
 ];
 
 /** Calm monochrome connection lines */
@@ -37,13 +38,17 @@ export function LogoNetworkMap({ className = "" }: LogoNetworkMapProps) {
   const flowRefs = useRef<(SVGPathElement | null)[]>([]);
   const gradRefs = useRef<(SVGLinearGradientElement | null)[]>([]);
 
-  // Keep each connection line attached to its (floating) brand icon.
+  // Keep each connection line attached to its (floating) brand icon, paused when off-screen or reduced-motion.
   useEffect(() => {
     const scene = sceneRef.current;
     if (!scene) return;
     let raf = 0;
+    let isVisible = true;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    const tick = () => {
+    const updateLines = () => {
       const s = scene.getBoundingClientRect();
       const cx = s.width / 2;
       const cy = s.height / 2;
@@ -75,12 +80,43 @@ export function LogoNetworkMap({ className = "" }: LogoNetworkMapProps) {
           g.setAttribute("y2", String(ey));
         }
       });
-
-      raf = requestAnimationFrame(tick);
     };
 
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const tick = () => {
+      updateLines();
+      if (isVisible && !prefersReducedMotion) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    };
+
+    updateLines();
+    window.addEventListener("resize", updateLines);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !prefersReducedMotion && !raf) {
+          raf = requestAnimationFrame(tick);
+        } else if (!isVisible && raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      },
+      { threshold: 0 }
+    );
+    observer.observe(scene);
+
+    if (!prefersReducedMotion) {
+      raf = requestAnimationFrame(tick);
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      window.removeEventListener("resize", updateLines);
+    };
   }, []);
 
   return (
@@ -166,7 +202,7 @@ export function LogoNetworkMap({ className = "" }: LogoNetworkMapProps) {
               >
                 {brand.symbol}
               </div>
-              <span className="text-[10px] font-medium text-neutral-400 tracking-wide">
+              <span className="text-[11px] font-medium text-neutral-600 tracking-wide">
                 {brand.name}
               </span>
             </div>

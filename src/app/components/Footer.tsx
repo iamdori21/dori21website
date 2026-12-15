@@ -1,6 +1,7 @@
 import { ChevronUp } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { toast } from "sonner";
+import { GALAXY_STORE_URL, ONESTORE_APP_URL } from "./OneStoreQrButton";
 
 const footerColumns = [
   {
@@ -16,12 +17,15 @@ const footerColumns = [
     title: "다운로드",
     links: [
       {
-        label: "원스토어 (ONE store)",
-        href: "https://m.onestore.co.kr/v2/ko-kr/app/0001008686?scYn=Y",
+        label: "갤럭시 스토어 (Galaxy Store)",
+        href: GALAXY_STORE_URL,
         external: true,
       },
-      // TODO: 갤럭시 스토어 등록 후 주석 해제
-      // { label: "갤럭시 스토어", href: "#how-it-works" },
+      {
+        label: "원스토어 (ONE store)",
+        href: ONESTORE_APP_URL,
+        external: true,
+      },
       { label: "안드로이드 전용 안내", href: "#faq" },
     ],
   },
@@ -52,7 +56,7 @@ export function Footer() {
 
   return (
     <footer className="bg-[#191918] text-neutral-300 pt-14 pb-10 sm:pt-16 sm:pb-12">
-      <div className="container mx-auto px-4 max-w-5xl">
+      <div className="container mx-auto px-4 max-w-6xl">
         {/* Multi-column Navigation */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-10 mb-14 sm:mb-16">
           {footerColumns.map((col) => (
@@ -72,7 +76,7 @@ export function Footer() {
                           ? handleCopyContactEmail
                           : undefined
                       }
-                      className="text-xs sm:text-[13px] text-neutral-400 hover:text-white transition-colors"
+                      className="rounded-sm text-xs sm:text-[13px] text-neutral-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#191918]"
                     >
                       {link.label}
                     </a>
@@ -89,10 +93,10 @@ export function Footer() {
             <PopoverTrigger asChild>
               <button
                 type="button"
-                className="group inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer outline-none"
+                className="group inline-flex items-center gap-1.5 rounded-sm text-xs text-neutral-300 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#191918]"
               >
                 <span>© 2026 dori 21</span>
-                <ChevronUp className="w-3.5 h-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                <ChevronUp className="w-3.5 h-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180" aria-hidden="true" />
               </button>
             </PopoverTrigger>
             <PopoverContent
@@ -110,7 +114,7 @@ export function Footer() {
           <button
             type="button"
             onClick={handleCopyContactEmail}
-            className="text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer"
+            className="rounded-sm text-xs text-neutral-300 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#191918]"
           >
             문의하기 - contact@dori21.com
           </button>
