@@ -34,7 +34,7 @@ export function HeroSection() {
           {/* Left Column: Headline, Clear Explanation, CTA */}
           <div className="lg:col-span-6 text-left">
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.025em] text-neutral-900 leading-[1.3] break-keep">
+            <h1 className="text-[32px] sm:text-[40px] lg:text-[56px] font-bold tracking-[-0.025em] text-neutral-900 leading-[1.22] break-keep">
               dori21는 시각장애인을 위한 <span className="text-[#0B7A43]">AI 에이전트</span>입니다.
             </h1>
 
@@ -108,7 +108,7 @@ export function HeroSection() {
 
           {/* Right Column: Smartphone Mockup */}
           <div className="lg:col-span-6 flex justify-center items-center">
-            <SmartphoneMockup size="lg" />
+            <SmartphoneMockup size="xl" />
           </div>
         </div>
       </div>
