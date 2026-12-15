@@ -42,10 +42,10 @@ export function FAQSection() {
       <div className="container mx-auto px-4 max-w-3xl">
         {/* Section Header */}
         <div className="text-center mb-14">
-          <p className="text-sm font-semibold text-[#0B7A43] mb-3">
-            자주 묻는 질문
+          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-600 mb-3">
+            FAQ & Security
           </p>
-          <h2 className="text-[32px] md:text-[40px] font-bold tracking-[-0.02em] leading-[1.25] text-neutral-900 break-keep">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-neutral-900 break-keep">
             궁금한 점이 있으신가요?
           </h2>
         </div>

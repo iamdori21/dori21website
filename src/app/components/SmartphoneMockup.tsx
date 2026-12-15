@@ -5,7 +5,7 @@ interface SmartphoneMockupProps {
   className?: string;
   fadeColor?: "background" | "muted" | "neutral-50/50" | string;
   showBottomFade?: boolean;
-  size?: "sm" | "md" | "lg" | "xl";
+  size?: "sm" | "md" | "lg";
 }
 
 export function SmartphoneMockup({
@@ -21,27 +21,19 @@ export function SmartphoneMockup({
     fadeGradientClass = "from-neutral-50/95 via-neutral-50/60 to-transparent";
   }
 
-  // Compact & petite size presets: 'md' reduced to ~235px desktop.
-  // 'xl' is the hero size (~300px desktop) so the app screen reads clearly.
+  // Compact & petite size presets: 'md' reduced to ~235px desktop
   const widthClasses =
     size === "sm"
       ? "w-[175px] sm:w-[195px] md:w-[215px]"
-      : size === "xl"
-      ? "w-[250px] sm:w-[280px] lg:w-[300px]"
       : size === "lg"
       ? "w-[235px] sm:w-[255px] md:w-[270px]"
       : "w-[190px] sm:w-[215px] md:w-[235px]";
-
-  const haloClasses =
-    size === "xl"
-      ? "w-[300px] sm:w-[340px] lg:w-[360px] h-[380px] sm:h-[430px] lg:h-[460px]"
-      : "w-[260px] sm:w-[310px] h-[320px] sm:h-[390px]";
 
   return (
     <div className={`relative mx-auto flex justify-center ${className}`}>
       {/* Subtle Monochromatic Ambient Halo */}
       <div
-        className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${haloClasses} rounded-full bg-stone-200/60 blur-3xl pointer-events-none select-none z-0`}
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] sm:w-[310px] h-[320px] sm:h-[390px] rounded-full bg-stone-200/60 blur-3xl pointer-events-none select-none z-0"
         aria-hidden
       />
 
