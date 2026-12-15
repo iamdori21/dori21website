@@ -53,14 +53,14 @@ export function HowItWorksSection() {
   }, [isPaused]);
 
   return (
-    <section id="how-it-works" className="py-24 lg:py-32 bg-[#F4F3EF] border-t border-stone-200/70">
+    <section id="how-it-works" className="py-24 lg:py-32 bg-neutral-900">
       <div className="container mx-auto px-4 max-w-5xl">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
-          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-600 mb-3">
-            How it works
+          <p className="text-sm font-semibold text-emerald-400 mb-3">
+            작동 원리
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-neutral-900 break-keep">
+          <h2 className="text-[32px] md:text-[40px] font-bold tracking-[-0.02em] leading-[1.25] text-white break-keep">
             어떻게 스마트폰을 대신 조작하나요?
           </h2>
         </div>
@@ -70,17 +70,17 @@ export function HowItWorksSection() {
           {steps.map((item, idx) => (
             <div
               key={idx}
-              className="border-t border-stone-300/80 pt-6 flex flex-col"
+              className="border-t border-white/15 pt-6 flex flex-col"
             >
-              <span className="text-xs font-bold tracking-widest text-neutral-600 mb-4">
+              <span className="text-xs font-bold tracking-widest text-emerald-400 mb-4">
                 STEP {item.step}
               </span>
 
-              <h3 className="text-lg sm:text-xl font-bold text-neutral-900 mb-3 break-keep tracking-tight">
+              <h3 className="text-lg sm:text-xl font-bold text-white mb-3 break-keep tracking-tight">
                 {item.title}
               </h3>
 
-              <p className="text-sm text-neutral-600 leading-[1.75] break-keep">
+              <p className="text-[15px] text-neutral-300 leading-[1.75] break-keep">
                 {item.description}
               </p>
             </div>
@@ -95,7 +95,7 @@ export function HowItWorksSection() {
           onFocusCapture={() => setIsPaused(true)}
           onBlurCapture={() => setIsPaused(false)}
         >
-          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-600 mb-3">
+          <p className="text-sm font-semibold text-emerald-400 mb-3">
             이런 분들께 도움이 됩니다
           </p>
 
@@ -124,10 +124,10 @@ export function HowItWorksSection() {
                   aria-hidden={!isActive}
                   className={`absolute inset-x-0 flex flex-col items-center justify-center px-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${transformClass}`}
                 >
-                  <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-3 break-keep tracking-tight">
+                  <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3 break-keep tracking-tight">
                     “{target.title}”
                   </h3>
-                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed break-keep max-w-lg">
+                  <p className="text-sm sm:text-base text-neutral-300 leading-relaxed break-keep max-w-lg">
                     {target.desc}
                   </p>
                 </div>
@@ -145,13 +145,13 @@ export function HowItWorksSection() {
                 aria-selected={idx === activeIndex}
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`${target.title} 보기`}
-                className="group p-2.5 flex items-center justify-center cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+                className="group p-2.5 flex items-center justify-center cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900"
               >
                 <span
                   className={`block h-1.5 rounded-full transition-all duration-300 ${
                     idx === activeIndex
-                      ? "w-6 bg-neutral-900"
-                      : "w-2 bg-neutral-400 group-hover:bg-neutral-600"
+                      ? "w-6 bg-white"
+                      : "w-2 bg-neutral-600 group-hover:bg-neutral-400"
                   }`}
                 />
               </button>

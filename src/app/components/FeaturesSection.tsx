@@ -1,4 +1,25 @@
-import { LogoNetworkMap } from "./LogoNetworkMap";
+import { ArrowDown } from "lucide-react";
+
+const examples = [
+  {
+    tag: "금융",
+    command: "토스로 엄마한테 5만원 송금해줘",
+    result:
+      "토스 앱을 열어 송금 화면까지 준비합니다. 비밀번호를 입력하는 순간에는 멈추고, 직접 누르실 때까지 조용히 기다립니다.",
+  },
+  {
+    tag: "공공",
+    command: "주민등록 등본 발급해줘",
+    result:
+      "정부24에서 발급 신청 화면까지 대신 진행합니다. 본인인증이 필요한 단계에서는 먼저 알려드리고 기다립니다.",
+  },
+  {
+    tag: "쇼핑",
+    command: "네이버스토어에서 바나나 한 송이 주문해줘",
+    result:
+      "상품을 찾아 장바구니에 담아 둡니다. 결제 직전 단계에서 멈추니, 확인하고 승인만 하시면 됩니다.",
+  },
+];
 
 const row1Commands = [
   { tag: "금융", text: "토스로 계좌이체 해줘" },
@@ -59,16 +80,34 @@ export function FeaturesSection() {
     <section id="features" className="py-24 lg:py-32 bg-[#FAFAF8] border-t border-stone-200/70 overflow-hidden">
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="text-center mb-12 sm:mb-14">
-          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-600 mb-3">
-            Connected Ecosystem
+          <p className="text-sm font-semibold text-[#0B7A43] mb-3">
+            주요 기능
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-neutral-900 break-keep">
+          <h2 className="text-[32px] md:text-[40px] font-bold tracking-[-0.02em] leading-[1.25] text-neutral-900 break-keep">
             어떤 앱이든 직접 실행합니다
           </h2>
         </div>
 
-        {/* 3D dori21 Logo & Connected App Ecosystem Map */}
-        <LogoNetworkMap className="mb-12 sm:mb-14" />
+        {/* Real usage examples: what you say -> what dori21 does */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12 sm:mb-14">
+          {examples.map((example) => (
+            <article
+              key={example.command}
+              className="rounded-2xl border border-stone-200/80 bg-white p-6 sm:p-7 text-left"
+            >
+              <p className="text-[13px] font-semibold text-[#0B7A43] mb-3">
+                {example.tag}
+              </p>
+              <h3 className="text-lg sm:text-xl font-bold text-neutral-900 leading-[1.45] break-keep tracking-tight">
+                “{example.command}”
+              </h3>
+              <ArrowDown className="my-5 h-4 w-4 text-neutral-400" aria-hidden />
+              <p className="text-[15px] text-neutral-600 leading-[1.75] break-keep">
+                {example.result}
+              </p>
+            </article>
+          ))}
+        </div>
 
         {/* Flowing Command Pills Marquee with Left/Right Soft Fade */}
         <div className="relative max-w-5xl mx-auto space-y-3">

@@ -193,10 +193,10 @@ export function PricingSection() {
     <section id="pricing" className="py-24 lg:py-32 bg-[#F4F3EF] border-t border-stone-200/70">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center mb-14">
-          <p className="text-xs font-semibold tracking-widest uppercase text-neutral-600 mb-3">
-            Pricing
+          <p className="text-sm font-semibold text-[#0B7A43] mb-3">
+            요금제
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-neutral-900 break-keep">
+          <h2 className="text-[32px] md:text-[40px] font-bold tracking-[-0.02em] leading-[1.25] text-neutral-900 break-keep">
             부담 없이 시작하세요
           </h2>
         </div>
