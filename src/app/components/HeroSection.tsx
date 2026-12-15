@@ -6,18 +6,18 @@ export function HeroSection() {
     <section className="bg-[#FAFAF8]">
       <div className="container mx-auto flex min-h-[calc(100svh-4rem)] max-w-4xl flex-col justify-center px-4 py-24 sm:px-6 lg:px-8">
         <p className="mb-10 text-sm font-medium tracking-wide text-neutral-500">
-          dori21 — 시각장애인을 위한 AI 에이전트
+          dori21
         </p>
 
         <h1 className="break-keep text-[42px] font-bold leading-[1.18] tracking-[-0.03em] text-neutral-900 sm:text-6xl lg:text-[76px]">
-          비밀번호 앞에서는,
+          말씀만 하세요.
           <br />
-          <span className="text-[#0B7A43]">기다립니다.</span>
+          대신 <span className="text-[#0B7A43]">눌러드립니다.</span>
         </h1>
 
         <p className="mt-10 max-w-xl break-keep text-base leading-[1.8] text-neutral-600 sm:text-lg">
-          말 한마디면 앱을 열고, 화면을 보고, 끝까지 실행합니다.
-          본인 인증이 필요한 순간에만 당신을 부르고, 그 앞에서는 조용히 물러나 있습니다.
+          dori21는 시각장애인을 위한 AI 에이전트입니다. 계좌이체, 쇼핑, 서류 발급까지
+          앱을 열고 화면을 보고 끝까지 실행합니다. 비밀번호 앞에서는 조용히 기다립니다.
         </p>
 
         <div className="mt-14 flex flex-col gap-3 sm:flex-row sm:items-center">
